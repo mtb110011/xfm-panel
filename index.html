@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>x.FM · Panel de misión MVP</title>
+<title>x.FM &#183; Panel de misi&#243;n MVP</title>
 <style>
 :root{--bg:#05070d;--panel:#0b1120;--line:#18243d;--cy:#22e6ff;--vi:#8b5cf6;--gr:#2dff9a;--am:#ffb020;--rd:#ff4d6d;--tx:#dbe7ff;--mu:#7d8db0}
 *{box-sizing:border-box;margin:0}
@@ -60,8 +60,8 @@ footer{margin-top:22px;color:var(--mu);font-size:11px;text-align:center}
 <body>
 <div class="wrap">
 <header>
-  <div><div class="brand"><b>x.FM</b> · Panel de misión MVP</div><div class="sub">Control de lanzamiento · 15 enero 2027</div></div>
-  <div class="mu"><span class="pulse"></span><span id="upd">Cargando?</span></div>
+  <div><div class="brand"><b>x.FM</b> &#183; Panel de misi&#243;n MVP</div><div class="sub">Control de lanzamiento &#183; 15 enero 2027</div></div>
+  <div class="mu"><span class="pulse"></span><span id="upd">Cargando&#8230;</span></div>
 </header>
 
 <div class="grid">
@@ -72,15 +72,15 @@ footer{margin-top:22px;color:var(--mu);font-size:11px;text-align:center}
     <text id="pct" x="60" y="68" text-anchor="middle" font-size="24">0%</text></svg>
     <p class="mu" style="text-align:center;margin-top:8px" id="cnt"></p></div>
 
-  <div class="card c4"><h2>Cuenta atrás al lanzamiento</h2>
-    <div class="cd"><div><strong id="d">?</strong><span>días</span></div><div><strong id="h">?</strong><span>horas</span></div><div><strong id="m">?</strong><span>min</span></div></div>
-    <p class="mu" style="margin-top:12px">Hito intermedio: datos de prueba y paginación (A1/H1) el <b style="color:var(--am)">12-dic</b>.</p></div>
+  <div class="card c4"><h2>Cuenta atr&#225;s al lanzamiento</h2>
+    <div class="cd"><div><strong id="d">&#8211;</strong><span>d&#237;as</span></div><div><strong id="h">&#8211;</strong><span>horas</span></div><div><strong id="m">&#8211;</strong><span>min</span></div></div>
+    <p class="mu" style="margin-top:12px">Hito intermedio: datos de prueba y paginaci&#243;n (A1/H1) el <b style="color:var(--am)">12-dic</b>.</p></div>
 
   <div class="card c4"><h2>Salud del proyecto</h2>
-    <div class="big" id="health" style="color:var(--am)">ATENCIÓN</div>
+    <div class="big" id="health" style="color:var(--am)">ATENCI&#211;N</div>
     <p class="mu" id="healthTxt" style="margin-top:10px"></p></div>
 
-  <div class="card c7"><h2>Avance por área</h2><div id="areas"></div></div>
+  <div class="card c7"><h2>Avance por &#225;rea</h2><div id="areas"></div></div>
 
   <div class="card c5"><h2>Hitos</h2><div class="tl" id="ms"></div></div>
 
@@ -90,52 +90,52 @@ footer{margin-top:22px;color:var(--mu);font-size:11px;text-align:center}
 
   <div class="card c12"><h2>Decisiones recientes</h2><div id="dec"></div></div>
 </div>
-<footer>x.FM · panel generado desde estado.json · los datos los actualiza el chat 00 Gobierno</footer>
+<footer>x.FM &#183; panel generado desde estado.json &#183; los datos los actualiza el chat 00 Gobierno</footer>
 </div>
 
 <script>
 const FALLBACK={
  updated:"2026-12-01",launch:"2027-01-15T09:00:00+01:00",
- areas:["Técnico","Producto","Precio y licencia","Canal","Marketing","Legal y seguridad"],
+ areas:["TÃ©cnico","Producto","Precio y licencia","Canal","Marketing","Legal y seguridad"],
  milestones:[
-  {t:"Auditoría del repositorio y plan MVP",d:"30-nov",s:"done"},
+  {t:"AuditorÃ­a del repositorio y plan MVP",d:"30-nov",s:"done"},
   {t:"Contexto maestro y reglas de canal/licencia",d:"1-dic",s:"done"},
-  {t:"A1 paginación + H1 datos de prueba",d:"12-dic",s:"doing"},
+  {t:"A1 paginaciÃ³n + H1 datos de prueba",d:"12-dic",s:"doing"},
   {t:"Plano demo y datos alineados en BricsCAD",d:"19-dic",s:"doing"},
-  {t:"Licencia por código y portal de partners (versión mínima)",d:"8-ene",s:"todo"},
-  {t:"Ficha de seguridad y guía de despliegue",d:"12-ene",s:"todo"},
+  {t:"Licencia por cÃ³digo y portal de partners (versiÃ³n mÃ­nima)",d:"8-ene",s:"todo"},
+  {t:"Ficha de seguridad y guÃ­a de despliegue",d:"12-ene",s:"todo"},
   {t:"MVP listo para demos",d:"15-ene",s:"todo"},
-  {t:"Café DGS Proyectos (presencial)",d:"feb",s:"todo"}],
+  {t:"CafÃ© DGS Proyectos (presencial)",d:"feb",s:"todo"}],
  tasks:[
-  {a:"Técnico",t:"A1 Paginación y filtro en servidor de activos",s:"doing",n:"Manel · antes del 12-dic"},
-  {a:"Técnico",t:"H1 Cargar datos de prueba PRJ-CORPORATIVO",s:"doing",n:"Manel · antes del 12-dic"},
-  {a:"Técnico",t:"Importar plano DXF de oficinas y alinear códigos",s:"todo",n:"Manel"},
-  {a:"Técnico",t:"H_AssetPropertyValue + trigger",s:"todo",n:"P0 · comprobar si existe"},
-  {a:"Técnico",t:"Zonas, reservas, QR/PWA, traslados, informes (A?G)",s:"todo",n:"Plan por semanas en el Proyecto"},
-  {a:"Técnico",t:"Código de licencia firmado y límites de altas",s:"todo",n:"Validación en la API, no solo en tablas"},
+  {a:"TÃ©cnico",t:"A1 PaginaciÃ³n y filtro en servidor de activos",s:"doing",n:"Manel Â· antes del 12-dic"},
+  {a:"TÃ©cnico",t:"H1 Cargar datos de prueba PRJ-CORPORATIVO",s:"doing",n:"Manel Â· antes del 12-dic"},
+  {a:"TÃ©cnico",t:"Importar plano DXF de oficinas y alinear cÃ³digos",s:"todo",n:"Manel"},
+  {a:"TÃ©cnico",t:"H_AssetPropertyValue + trigger",s:"todo",n:"P0 Â· comprobar si existe"},
+  {a:"TÃ©cnico",t:"Zonas, reservas, QR/PWA, traslados, informes (Aâ€“G)",s:"todo",n:"Plan por semanas en el Proyecto"},
+  {a:"TÃ©cnico",t:"CÃ³digo de licencia firmado y lÃ­mites de altas",s:"todo",n:"ValidaciÃ³n en la API, no solo en tablas"},
   {a:"Producto",t:"Plantillas por tipo de proyecto (oficina, hospital, ESG, RBEL)",s:"doing",n:"Nivel N1 para el 15-ene"},
-  {a:"Producto",t:"Definir alcance N2/N3 de ESG y RBEL",s:"todo",n:"Decisión pendiente"},
+  {a:"Producto",t:"Definir alcance N2/N3 de ESG y RBEL",s:"todo",n:"DecisiÃ³n pendiente"},
   {a:"Producto",t:"Plano DXF de demo",s:"done",n:"Enviado a Manel"},
   {a:"Precio y licencia",t:"Cerrar tramos y precio",s:"todo",n:"Chat 02"},
-  {a:"Precio y licencia",t:"Incentivo 10 licencias/año (+5 %)",s:"todo",n:"Chat 02"},
+  {a:"Precio y licencia",t:"Incentivo 10 licencias/aÃ±o (+5 %)",s:"todo",n:"Chat 02"},
   {a:"Canal",t:"Formulario de alta de partner y portal",s:"todo",n:"Chat 03"},
   {a:"Canal",t:"Condiciones del sandbox y periodo de prueba",s:"doing",n:"No productivo + baja al terminar"},
   {a:"Marketing",t:"Rehacer plan de marketing sin MailerLite",s:"todo",n:"Chat 04"},
   {a:"Marketing",t:"Web en xfm.es (xfm.cat redirige)",s:"todo",n:"Oriol"},
   {a:"Legal y seguridad",t:"Contratos partner (modelo adaptado)",s:"todo",n:"Oriol"},
-  {a:"Legal y seguridad",t:"Facturación con software VeriFactu y pasarela",s:"todo",n:"Antes del primer cobro"},
-  {a:"Legal y seguridad",t:"Ficha de seguridad 1-2 páginas",s:"todo",n:"Antes del café de febrero"}],
+  {a:"Legal y seguridad",t:"FacturaciÃ³n con software VeriFactu y pasarela",s:"todo",n:"Antes del primer cobro"},
+  {a:"Legal y seguridad",t:"Ficha de seguridad 1-2 pÃ¡ginas",s:"todo",n:"Antes del cafÃ© de febrero"}],
  alerts:[
-  {l:"r",t:"Volumen de trabajo",x:"Estimación inicial: 46-58 días de desarrollo frente a unos 30 días hábiles hasta el 15-ene. Manel debe confirmar qué recortar."},
-  {l:"a",t:"Sandbox perpetuo",x:"Riesgo de clientes pequeños que no paguen nunca. Aviso de modo demo y periodo de prueba con baja."},
+  {l:"r",t:"Volumen de trabajo",x:"EstimaciÃ³n inicial: 46-58 dÃ­as de desarrollo frente a unos 30 dÃ­as hÃ¡biles hasta el 15-ene. Manel debe confirmar quÃ© recortar."},
+  {l:"a",t:"Sandbox perpetuo",x:"Riesgo de clientes pequeÃ±os que no paguen nunca. Aviso de modo demo y periodo de prueba con baja."},
   {l:"a",t:"Alcance ESG/RBEL",x:"Recomendado N1 para todos y N2 en uno solo para el 15-ene."},
   {l:"a",t:"Seguridad aplazada",x:"Bancos y hospitales la preguntan en la primera demo."}],
  decisions:[
-  "Solo partners, sin mayoristas. Margen fijo del 30 %; prima extra con 10 licencias nuevas al año.",
-  "Licencia por número de activos, un Workspace = un cliente. Código firmado; sin mantenimiento no hay novedades.",
-  "Renovación automática. El cliente es dueño de sus datos y pueden exportarse al 100 %.",
-  "El módulo CAD (BricsCAD) es obligatorio para datos gráficos; el partner aporta su licencia.",
-  "Verifactu con software externo. Seguridad y guía de despliegue, para más adelante."]
+  "Solo partners, sin mayoristas. Margen fijo del 30 %; prima extra con 10 licencias nuevas al aÃ±o.",
+  "Licencia por nÃºmero de activos, un Workspace = un cliente. CÃ³digo firmado; sin mantenimiento no hay novedades.",
+  "RenovaciÃ³n automÃ¡tica. El cliente es dueÃ±o de sus datos y pueden exportarse al 100 %.",
+  "El mÃ³dulo CAD (BricsCAD) es obligatorio para datos grÃ¡ficos; el partner aporta su licencia.",
+  "Verifactu con software externo. Seguridad y guÃ­a de despliegue, para mÃ¡s adelante."]
 };
 const st={done:"Hecho",doing:"En curso",todo:"Pendiente",block:"Bloqueado"};
 function render(S){
@@ -148,13 +148,13 @@ function render(S){
   document.getElementById("cnt").textContent=dn+" de "+all.length+" tareas hechas";
   const bl=all.filter(t=>t.s==="block").length, rk=S.alerts.filter(a=>a.l==="r").length;
   const h=document.getElementById("health");
-  if(bl||rk>1){h.textContent="RIESGO";h.style.color="var(--rd)"}else if(rk){h.textContent="ATENCIÓN";h.style.color="var(--am)"}else{h.textContent="EN RUTA";h.style.color="var(--gr)"}
+  if(bl||rk>1){h.textContent="RIESGO";h.style.color="var(--rd)"}else if(rk){h.textContent="ATENCIÃ“N";h.style.color="var(--am)"}else{h.textContent="EN RUTA";h.style.color="var(--gr)"}
   document.getElementById("healthTxt").textContent=rk+" riesgo(s) alto(s) y "+(S.alerts.length-rk)+" aviso(s).";
   document.getElementById("areas").innerHTML=S.areas.map(a=>{const ts=all.filter(t=>t.a===a);if(!ts.length)return"";const p=Math.round(ts.reduce((x,t)=>x+w[t.s],0)/ts.length*100);return `<div class="row"><span>${a}</span><div class="bar"><i style="width:${p}%"></i></div><span class="mu">${p}%</span></div>`}).join("");
-  document.getElementById("ms").innerHTML=S.milestones.map(m=>`<div class="ms ${m.s}"><b>${m.t}</b><div class="mu">${m.d} · <span class="tag ${m.s}">${st[m.s]}</span></div></div>`).join("");
+  document.getElementById("ms").innerHTML=S.milestones.map(m=>`<div class="ms ${m.s}"><b>${m.t}</b><div class="mu">${m.d} Â· <span class="tag ${m.s}">${st[m.s]}</span></div></div>`).join("");
   const tabs=["Todas",...S.areas];let cur="Todas";const tb=document.getElementById("tabs");
   function paint(){tb.innerHTML=tabs.map(t=>`<button class="${t===cur?"on":""}" data-t="${t}">${t}</button>`).join("");
-    document.getElementById("tasks").innerHTML=all.filter(t=>cur==="Todas"||t.a===cur).map(t=>`<div class="task"><span class="tag ${t.s}">${st[t.s]}</span><div>${t.t}<small>${t.a} · ${t.n}</small></div></div>`).join("");
+    document.getElementById("tasks").innerHTML=all.filter(t=>cur==="Todas"||t.a===cur).map(t=>`<div class="task"><span class="tag ${t.s}">${st[t.s]}</span><div>${t.t}<small>${t.a} Â· ${t.n}</small></div></div>`).join("");
     tb.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.t;paint()})}
   paint();
   document.getElementById("alerts").innerHTML=S.alerts.map(a=>`<div class="alert ${a.l==="r"?"r":""}"><b>${a.t}</b>${a.x}</div>`).join("");
