@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 21:45",
+ "updated": "2026-12-03 10:24",
  "launch": "2027-01-15T09:00:00+01:00",
  "areas": ["Técnico", "Producto", "Precio y licencia", "Canal", "Marketing", "Legal y seguridad"],
  "milestones": [
@@ -24,9 +24,9 @@
   {"a": "Técnico", "t": "Código de licencia firmado y límites de altas", "s": "todo", "n": "Prompts 4 y 5 enviados"},
   {"a": "Técnico", "t": "Licencia: modalidad anual y, bajo petición, compra única", "s": "todo", "n": "Esperar confirmación del 2-dic; luego prompt a Manel"},
   {"a": "Técnico", "t": "Modelo de costes 2027 y prueba de carga", "s": "todo", "n": "Manel · necesario para cerrar el precio"},
-  {"a": "Técnico", "t": "Sandbox de 90 días con avisos las últimas 4 semanas", "s": "todo", "n": "Prompt 6 actualizado enviado"},
-  {"a": "Técnico", "t": "Proyecto demo de solo lectura desde la web", "s": "todo", "n": "Prompt 7 enviado"},
-  {"a": "Técnico", "t": "Formulario de partner, kit y web de control de licencias", "s": "doing", "n": "Desarrollados; pendientes de subir a Git"},
+  {"a": "Técnico", "t": "Sandbox de 90 días con avisos las últimas 4 semanas", "s": "todo", "n": "Prompt 6 actualizado enviado; Manel aún no ha respondido a la pregunta de caducidad"},
+  {"a": "Técnico", "t": "Proyecto demo de solo lectura desde la web", "s": "todo", "n": "Prompt 7 enviado; sin respuesta aún"},
+  {"a": "Técnico", "t": "Formulario de partner, kit y web de control de licencias", "s": "doing", "n": "Subidos a Git (WebControl, WebPartner, WebSolicitudPartner, 3-dic); el kit no se menciona"},
   {"a": "Técnico", "t": "Panel de progreso en panel.xfm.es", "s": "done", "n": "Publicado y conectado a GitHub"},
   {"a": "Técnico", "t": "Acceso de Claude al repositorio xfm (solo lectura/auditoría)", "s": "done", "n": "Cuenta Orion-PM"},
   {"a": "Producto", "t": "Plantillas por tipo de proyecto (oficina, hospital, ESG, RBEL)", "s": "doing", "n": "Nivel N1 para el 15-ene"},
@@ -37,7 +37,7 @@
   {"a": "Precio y licencia", "t": "Incentivo por 10 licencias nuevas al año", "s": "doing", "n": "Regla decidida; importe por confirmar el 2-dic"},
   {"a": "Precio y licencia", "t": "Validar el modelo con 3 partners fundadores", "s": "todo", "n": "Chat 03 · margen, anual o compra única, renovación"},
   {"a": "Canal", "t": "Condiciones del sandbox (90 días, solo partners registrados)", "s": "done", "n": "Decidido"},
-  {"a": "Canal", "t": "Subir formulario, kit y web de licencias y revisarlos", "s": "todo", "n": "Chat 03"},
+  {"a": "Canal", "t": "Subir formulario, kit y web de licencias y revisarlos", "s": "doing", "n": "Subidos a Git el 3-dic; pendiente revisarlos (Chat 03)"},
   {"a": "Marketing", "t": "Estrategia de marketing sólida (sin MailerLite)", "s": "todo", "n": "Pendiente de analizar · chat 04"},
   {"a": "Marketing", "t": "Web en xfm.es (xfm.cat redirige)", "s": "todo", "n": "Oriol"},
   {"a": "Legal y seguridad", "t": "Contratos partner (modelo adaptado)", "s": "todo", "n": "Oriol"},
@@ -46,6 +46,7 @@
  ],
  "alerts": [
   {"l": "r", "t": "Volumen de trabajo", "x": "Estimación inicial: 46-58 días de desarrollo frente a unos 30 días hábiles hasta el 15-ene. Manel debe confirmar qué recortar."},
+  {"l": "a", "t": "Respuestas pendientes de Manel", "x": "El 3-dic Manel no contestó a la pregunta sobre la caducidad del sandbox ni dio estimación de horas de los prompts 6 y 7."},
   {"l": "a", "t": "Modelo económico por validar", "x": "Precio y modalidad, propuestos y pendientes de confirmar el 2-dic. Falta el modelo de costes y validarlo con partners reales."},
   {"l": "a", "t": "Renovación a cargo del partner", "x": "Condición no validada con ningún partner; puede frenar la adhesión. Se probará en las entrevistas."},
   {"l": "a", "t": "Alcance ESG/RBEL", "x": "Recomendado N1 para todos y N2 en uno solo para el 15-ene."},
