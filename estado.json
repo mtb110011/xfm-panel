@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 10:24",
+ "updated": "2026-12-04 08:00",
  "launch": "2027-01-15T09:00:00+01:00",
  "areas": ["Técnico", "Producto", "Precio y licencia", "Canal", "Marketing", "Legal y seguridad"],
  "milestones": [
@@ -21,10 +21,10 @@
   {"a": "Técnico", "t": "H_AssetPropertyValue + trigger", "s": "todo", "n": "P0 · prompt 3 enviado"},
   {"a": "Técnico", "t": "Estimación de horas reales de Manel", "s": "todo", "n": "Respuesta al correo 1/3"},
   {"a": "Técnico", "t": "Zonas, reservas, QR/PWA, traslados, informes (A–G)", "s": "todo", "n": "Plan por semanas en el Proyecto"},
-  {"a": "Técnico", "t": "Código de licencia firmado y límites de altas", "s": "todo", "n": "Prompts 4 y 5 enviados"},
-  {"a": "Técnico", "t": "Licencia: modalidad anual y, bajo petición, compra única", "s": "todo", "n": "Esperar confirmación del 2-dic; luego prompt a Manel"},
+  {"a": "Técnico", "t": "Código de licencia firmado y límites de altas", "s": "todo", "n": "Prompts 4 y 5 enviados. Manel (3-dic): licencia = cadena con fecha de inicio y fin; sin fecha válida la API deja de aceptar altas; control de activos por workspace"},
+  {"a": "Técnico", "t": "Licencia: modalidad anual y, bajo petición, compra única", "s": "todo", "n": "Manel (3-dic): suscripción anual renovable; perpetua = misma cadena con caducidad en el año 9999. Esperar confirmación del 2-dic"},
   {"a": "Técnico", "t": "Modelo de costes 2027 y prueba de carga", "s": "todo", "n": "Manel · necesario para cerrar el precio"},
-  {"a": "Técnico", "t": "Sandbox de 90 días con avisos las últimas 4 semanas", "s": "todo", "n": "Prompt 6 actualizado enviado; Manel aún no ha respondido a la pregunta de caducidad"},
+  {"a": "Técnico", "t": "Sandbox de 90 días con avisos las últimas 4 semanas", "s": "todo", "n": "Manel (3-dic) confirma 90 días con fecha de inicio y fin en la cadena, 1.000 activos, y que la API bloquea altas al caducar. Sin respuesta explícita sobre reinstalación de la base ni sobre los avisos de las últimas 4 semanas"},
   {"a": "Técnico", "t": "Proyecto demo de solo lectura desde la web", "s": "todo", "n": "Prompt 7 enviado; sin respuesta aún"},
   {"a": "Técnico", "t": "Formulario de partner, kit y web de control de licencias", "s": "doing", "n": "Subidos a Git (WebControl, WebPartner, WebSolicitudPartner, 3-dic); el kit no se menciona"},
   {"a": "Técnico", "t": "Panel de progreso en panel.xfm.es", "s": "done", "n": "Publicado y conectado a GitHub"},
@@ -46,7 +46,7 @@
  ],
  "alerts": [
   {"l": "r", "t": "Volumen de trabajo", "x": "Estimación inicial: 46-58 días de desarrollo frente a unos 30 días hábiles hasta el 15-ene. Manel debe confirmar qué recortar."},
-  {"l": "a", "t": "Respuestas pendientes de Manel", "x": "El 3-dic Manel no contestó a la pregunta sobre la caducidad del sandbox ni dio estimación de horas de los prompts 6 y 7."},
+  {"l": "a", "t": "Respuestas pendientes de Manel", "x": "Manel aún no ha dado estimación de horas de los prompts 6 y 7, ni ha respondido a la caducidad ante reinstalación de la base, ni a los avisos de las últimas 4 semanas del sandbox."},
   {"l": "a", "t": "Modelo económico por validar", "x": "Precio y modalidad, propuestos y pendientes de confirmar el 2-dic. Falta el modelo de costes y validarlo con partners reales."},
   {"l": "a", "t": "Renovación a cargo del partner", "x": "Condición no validada con ningún partner; puede frenar la adhesión. Se probará en las entrevistas."},
   {"l": "a", "t": "Alcance ESG/RBEL", "x": "Recomendado N1 para todos y N2 en uno solo para el 15-ene."},
