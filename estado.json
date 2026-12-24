@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 10:30",
+ "updated": "2026-12-24 10:30",
  "launch": "2027-01-15T09:00:00+01:00",
  "areas": ["Técnico", "Producto", "Precio y licencia", "Canal", "Marketing", "Legal y seguridad"],
  "milestones": [
@@ -14,7 +14,7 @@
   {"t": "H1 datos de prueba y reset del proyecto demo", "d": "17-dic", "s": "done"},
   {"t": "Plano demo y datos alineados en BricsCAD", "d": "19-dic", "s": "doing"},
   {"t": "Licencia lista para instalar en servidor del cliente y portal de partners", "d": "8-ene", "s": "doing"},
-  {"t": "Ficha de seguridad y guía de despliegue", "d": "12-ene", "s": "todo"},
+  {"t": "Ficha de seguridad y guía de despliegue", "d": "12-ene", "s": "doing"},
   {"t": "MVP listo para demos", "d": "15-ene", "s": "todo"},
   {"t": "Café DGS Proyectos (presencial)", "d": "feb", "s": "todo"}
  ],
@@ -29,7 +29,7 @@
   {"a": "Técnico", "t": "Importador completo y exportación a Excel (IMP)", "s": "done", "n": "Manel (21-dic): importación y exportación en WebAdmin, con ejemplos de PRJ-CORPORATIVO (carga inicial y actualización). Pendiente probar"},
   {"a": "Técnico", "t": "Reservas, correo, capacidades y traslados (RES, MAIL, CAP, TRAS)", "s": "done", "n": "Manel (21-dic): scripts ejecutados en el servidor remoto, Git actualizado y módulos desplegados, sin errores. Pendiente probar"},
   {"a": "Técnico", "t": "Informes rpt.v1 y alta de usuarios con seguridad básica (RPT, ACC)", "s": "done", "n": "Manel (21-dic): ejecutados, subidos a Git y scripts aplicados en base de datos. Pendiente probar"},
-  {"a": "Técnico", "t": "Manuales y tutoriales en Word (instalación, administración, gestión, XFM_Control, partner)", "s": "todo", "n": "Pedidos por Manel el 21-dic, paso a paso y con datos de ejemplo. Pendiente decidir quién y cuándo"},
+  {"a": "Técnico", "t": "Manuales y tutoriales en Word (instalación, administración, gestión, XFM_Control, partner)", "s": "doing", "n": "Manel (23-dic) entrega 3 manuales: administradores (servidor remoto y local, ya hecho), partner (script SQL de BD limpia) y despliegue web en IIS. Faltan gestión (espacios, inventario, reservas, equipos, personas, traslados, costes, CAD) y XFM_Control. Pendiente que Lorena y Oriol los revisen"},
   {"a": "Técnico", "t": "Licencia firmada (paquete L1) y límites de altas", "s": "done", "n": "Hecho el 7-dic: cadena firmada, validación en la API, avisos y pruebas"},
   {"a": "Técnico", "t": "Licencia: dos modalidades, perpetua y suscripción (paquete L2)", "s": "done", "n": "Hecho el 7-dic: mantenimiento hasta, versión máxima, gracia de 30 días"},
   {"a": "Técnico", "t": "Licencia en el servidor del cliente y antirretroceso de reloj (prompt 8)", "s": "doing", "n": "Protocolo local operativo desde el 8-dic. Manel (17-dic): ajustes L3 (reloj, tipo de compra, Workspaces externos) ejecutados en API, WebAdmin, WebClient y WebControl; pendiente verificar en Git"},
@@ -37,7 +37,7 @@
   {"a": "Técnico", "t": "Sandbox de 90 días: barra de modo demo y avisos por correo (prompt 6)", "s": "done", "n": "Manel (21-dic): ejecutado y subido a Git. Pendiente probar con reloj simulado"},
   {"a": "Técnico", "t": "Proyecto demo de solo lectura desde la web (prompt 7)", "s": "block", "n": "Manel (21-dic) lo descarta: las demos se harán sobre XFM, dando permisos limitados a usuarios por proyecto. Decisión de Oriol: ¿se acepta o se mantiene la demo pública?"},
   {"a": "Técnico", "t": "Formulario de partner y web de control de licencias", "s": "done", "n": "Subidos a Git y desplegados (WebControl, WebPartner, WebSolicitudPartner)"},
-  {"a": "Técnico", "t": "Kit del partner (script SQL, instaladores, módulo BricsCAD)", "s": "todo", "n": "Manel dijo el 7-dic que los módulos están en Git; falta confirmar si incluye el kit del partner (preguntado el 14 y el 21-dic, sin respuesta)"},
+  {"a": "Técnico", "t": "Kit del partner (script SQL, instaladores, módulo BricsCAD)", "s": "doing", "n": "Manel (23-dic): el manual del partner describe cómo generar el script SQL de BD limpia y el de IIS el despliegue. Falta confirmar que el kit completo (script, instaladores, módulo BricsCAD) está en Git"},
   {"a": "Técnico", "t": "Revisión de código, mejoras y pauta visual común", "s": "doing", "n": "Pedida por Manel; se entregará por paquetes pequeños"},
   {"a": "Técnico", "t": "Panel de progreso en panel.xfm.es", "s": "done", "n": "Publicado y conectado a GitHub"},
   {"a": "Técnico", "t": "Acceso de Claude al repositorio xfm (solo lectura/auditoría)", "s": "done", "n": "Cuenta Orion-PM"},
@@ -52,6 +52,7 @@
   {"a": "Precio y licencia", "t": "Validar el modelo con 3 partners fundadores", "s": "todo", "n": "Chat 03 · margen, perpetua o anual, mantenimiento, renovación"},
   {"a": "Canal", "t": "Condiciones del sandbox (90 días, solo partners registrados)", "s": "done", "n": "Decidido"},
   {"a": "Canal", "t": "Revisar formulario, portal de partner y web de control", "s": "doing", "n": "Ya desplegados; pendiente revisarlos (chat 03)"},
+  {"a": "Canal", "t": "Guía comercial para partners (base para vídeos)", "s": "doing", "n": "Manel (23-dic) envía Guia_comercial_partners_xFM.docx y una versión actualizada con mejoras de la web del partner. Pendiente de revisión de Oriol (lo comercial lo lleva Oriol)"},
   {"a": "Marketing", "t": "Estrategia de marketing sólida (sin MailerLite)", "s": "todo", "n": "Pendiente de analizar · chat 04"},
   {"a": "Marketing", "t": "Web en xfm.es (xfm.cat redirige)", "s": "todo", "n": "Oriol"},
   {"a": "Legal y seguridad", "t": "Contratos partner (modelo adaptado, dos modalidades)", "s": "todo", "n": "Oriol"},
@@ -68,7 +69,8 @@
   {"l": "a", "t": "Renovación a cargo del partner", "x": "Aplica a la suscripción. No está validada con ningún partner; puede frenar la adhesión. Se probará en las entrevistas."},
   {"l": "a", "t": "Alcance ESG/RBEL", "x": "Recomendado N1 para todos y N2 en uno solo para el 15-ene."},
   {"l": "a", "t": "Seguridad aplazada", "x": "ACC (21-dic) ejecutado según Manel, pero 2FA y lista de IP quedan desactivados por defecto. Bancos y hospitales la preguntan en la primera demo."},
-  {"l": "a", "t": "Pendiente de probar", "x": "Manel pide ahora manuales paso a paso para que Lorena y Oriol prueben todas las opciones. Todo lo ejecutado el 21-dic está sin revisar por nosotros."}
+  {"l": "a", "t": "Pendiente de probar", "x": "Manel pide manuales paso a paso para que Lorena y Oriol prueben todas las opciones. El 23-dic entrega 3 de ellos (administradores, partner, IIS); faltan los de gestión y XFM_Control. Todo lo ejecutado el 21-dic sigue sin revisar por nosotros."},
+  {"l": "a", "t": "Material comercial redactado por Manel", "x": "Manel (23-dic) elabora la guía comercial para partners y habla de vídeos. Lo comercial lo lleva Oriol: hay que revisar que no contenga precios, márgenes ni condiciones sin validar."}
  ],
  "decisions": [
   "Solo partners, sin mayoristas. Margen fijo del 30 %; prima extra con 10 licencias nuevas al año.",
