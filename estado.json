@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31 17:00",
+ "updated": "2026-12-31 16:10",
  "launch": "2027-01-15T09:00:00+01:00",
  "areas": ["Técnico", "Producto"],
  "modules": [
   {"n": "Inventario y activos", "p": 90, "d": "Altas, edición múltiple, paginación en servidor, histórico"},
-  {"n": "Visor 2D", "p": 70, "d": "Plano interactivo; falta medir rendimiento en navegador"},
+  {"n": "Visor 2D", "p": 65, "d": "Medido: hasta 5 min con 100.000 activos; en modelos normales, segundos"},
   {"n": "Reservas", "p": 85, "d": "Check-in, liberación automática, capacidad por zona"},
   {"n": "Zonas, traslados y equipos", "p": 85, "d": "Simulación y aprobación de traslados, centros de coste"},
   {"n": "Informes", "p": 75, "d": "OData, CSV, diseñador; tokens por verificar"},
@@ -16,7 +16,7 @@
   {"n": "Cliente CAD (BricsCAD)", "p": 70, "d": "Pendiente de probar con un caso real"},
   {"n": "Alertas y notificaciones", "p": 70, "d": "Correo y avisos; garantías por verificar"},
   {"n": "Multiidioma", "p": 90, "d": "es, ca, fr, en"},
-  {"n": "Pruebas, CI y despliegue", "p": 70, "d": "Pruebas en cada cambio; pruebas SQL aún manuales"},
+  {"n": "Pruebas, CI y despliegue", "p": 75, "d": "Pruebas en cada subida a Git antes de desplegar; pruebas SQL aún manuales"},
   {"n": "Manuales y documentación", "p": 60, "d": "Faltan los de gestión y control"}
  ],
  "milestones": [
@@ -29,7 +29,7 @@
   {"t": "Licencia en el servidor del cliente verificada", "d": "8-ene", "s": "doing"},
   {"t": "Pruebas automáticas completas", "d": "14-ene", "s": "doing"},
   {"t": "MVP listo para demos", "d": "15-ene", "s": "todo"},
-  {"t": "Visor 2D optimizado y medido", "d": "29-ene", "s": "doing"}
+  {"t": "Visor 2D optimizado", "d": "29-ene", "s": "doing"}
  ],
  "tasks": [
   {"a": "Técnico", "t": "Paginación y filtro en servidor de activos", "s": "done", "n": "Con pruebas"},
@@ -41,11 +41,11 @@
   {"a": "Técnico", "t": "Planes de traslado con simulación", "s": "done", "n": "En Git"},
   {"a": "Técnico", "t": "Informes OData/CSV y diseñador", "s": "done", "n": "Reportes sobre vistas rpt.v1"},
   {"a": "Técnico", "t": "Tokens de informes por proyecto", "s": "doing", "n": "Verificar revocación y límites"},
-  {"a": "Técnico", "t": "Visor 2D: primera pintura inferior a 2 s", "s": "doing", "n": "Medir en navegador con 100.000 activos"},
+  {"a": "Técnico", "t": "Visor 2D con 100.000 activos", "s": "doing", "n": "Medido: hasta 5 min. Decidir si basta para la demo o se optimiza"},
   {"a": "Técnico", "t": "Seguridad: endurecimiento base", "s": "done", "n": "Autenticación por defecto, cabeceras, límites"},
   {"a": "Técnico", "t": "Segundo factor de autenticación (MFA)", "s": "todo", "n": "No implementado"},
   {"a": "Técnico", "t": "Escáner de secretos en CI", "s": "todo", "n": "Pendiente"},
-  {"a": "Técnico", "t": "Pruebas SQL dentro de CI", "s": "todo", "n": "Requiere esquema base y dataset"},
+  {"a": "Técnico", "t": "Pruebas SQL dentro del flujo automático de Git", "s": "todo", "n": "Requiere esquema base y dataset"},
   {"a": "Técnico", "t": "Licencia en servidor del cliente y reloj", "s": "doing", "n": "Verificar en instalación real"},
   {"a": "Técnico", "t": "Alta de Workspace con enrutado por host", "s": "doing", "n": "Confirmar resolver de base por Workspace"},
   {"a": "Técnico", "t": "Kit del partner (script SQL, instaladores, módulo CAD)", "s": "doing", "n": "Comprobar que está completo"},
@@ -58,8 +58,8 @@
   {"a": "Producto", "t": "Plano DXF de demo", "s": "done", "n": "Entregado"}
  ],
  "alerts": [
-  {"l": "r", "t": "Visor 2D sin medir", "x": "El objetivo de primera pintura inferior a 2 s no está medido en navegador con 100.000 activos."},
-  {"l": "r", "t": "Pruebas SQL fuera de CI", "x": "Historial, reservas, traslados e informes se prueban a mano; riesgo de roturas silenciosas."},
+  {"l": "r", "t": "Visor 2D lento con 100.000 activos", "x": "Prueba real: hasta 5 minutos. Objetivo inicial: primera pintura inferior a 2 s. Aceptable solo si la demo usa proyectos normales."},
+  {"l": "a", "t": "Pruebas SQL fuera del flujo de Git", "x": "El flujo automático cubre las pruebas de código antes de desplegar; las pruebas SQL (historial, reservas, traslados, informes) siguen siendo manuales."},
   {"l": "a", "t": "Segundo factor sin implementar", "x": "No declarar MFA como disponible. La restricción por IP existe pero está desactivada por defecto."},
   {"l": "a", "t": "Enrutado por Workspace", "x": "Confirmar que la API selecciona la base correcta de cada Workspace."},
   {"l": "a", "t": "Cliente CAD sin caso real", "x": "Falta probarlo de extremo a extremo con un plano de cliente."}
