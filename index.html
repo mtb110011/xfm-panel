@@ -26,12 +26,31 @@ header{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 .mu{color:var(--mu);font-size:12px}
 .ring{width:150px;height:150px;margin:auto;display:block}
 .ring text{fill:var(--tx);font-weight:800}
-.gauges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.g{text-align:center;background:#0c1428;border:1px solid var(--line);border-radius:12px;padding:12px 8px}
-.g svg{width:96px;height:96px;display:block;margin:auto}
+.hint{color:var(--mu);font-size:12px;margin:-6px 0 14px}
+.gauges{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.g{display:flex;gap:12px;align-items:center;text-align:left;background:#0c1428;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:.2s;color:var(--tx);font:inherit}
+.g:hover{border-color:var(--cy);box-shadow:0 0 14px #22e6ff33;transform:translateY(-2px)}
+.g svg{width:72px;height:72px;flex:none}
 .g text{fill:var(--tx);font-weight:800}
-.g b{display:block;font-size:12px;margin-top:6px;line-height:1.25}
-.g small{display:block;color:var(--mu);font-size:10.5px;line-height:1.3;margin-top:4px}
+.g b{display:block;font-size:13px;line-height:1.25}
+.g small{display:block;color:var(--mu);font-size:11px;line-height:1.35;margin-top:3px}
+.g em{display:block;font-style:normal;font-size:10.5px;color:var(--cy);margin-top:4px}
+.ov{position:fixed;inset:0;background:#02040aD9;display:none;align-items:center;justify-content:center;padding:18px;z-index:9}
+.ov.on{display:flex}
+.md{background:#0b1226;border:1px solid var(--cy);border-radius:16px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:24px;box-shadow:0 0 40px #22e6ff33;position:relative}
+.md h3{font-size:22px;margin-bottom:4px}
+.md .x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--mu);font-size:26px;cursor:pointer}
+.md .why{background:#8b5cf614;border-left:3px solid var(--vi);padding:10px 12px;border-radius:6px;margin:12px 0}
+.md .why b{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--vi)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.cols h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.cols ul{list-style:none;padding:0}
+.cols li{padding:6px 0 6px 20px;position:relative;border-bottom:1px solid #121c33}
+.ok h4{color:var(--gr)}.ok li:before{content:"✓";position:absolute;left:0;color:var(--gr)}
+.pe h4{color:var(--am)}.pe li:before{content:"○";position:absolute;left:0;color:var(--am)}
+.bar{height:8px;background:#121c33;border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;border-radius:9px}
 .tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid;letter-spacing:1px;text-transform:uppercase}
 .done{color:var(--gr);border-color:#2dff9a55;background:#2dff9a14}
 .doing{color:var(--cy);border-color:#22e6ff55;background:#22e6ff14}
@@ -82,7 +101,7 @@ footer{margin-top:22px;color:var(--mu);font-size:11px;text-align:center}
     <div class="big" id="health" style="color:var(--am)">ATENCIÓN</div>
     <p class="mu" id="healthTxt" style="margin-top:10px"></p></div>
 
-  <div class="card c12"><h2>Relojes por módulo</h2><div class="gauges" id="gauges"></div></div>
+  <div class="card c12"><h2>Módulos del sistema</h2><p class="hint">Haz clic en un módulo para ver por qué existe, qué está hecho y qué falta.</p><div class="gauges" id="gauges"></div></div>
 
   <div class="card c5"><h2>Hitos</h2><div class="tl" id="ms"></div></div>
 
@@ -95,12 +114,24 @@ footer{margin-top:22px;color:var(--mu);font-size:11px;text-align:center}
 <footer>x.FM · panel generado desde estado.json · solo información técnica</footer>
 </div>
 
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+
 <script>
 const FALLBACK={updated:"—",launch:"2027-01-15T09:00:00+01:00",areas:["Técnico"],modules:[],milestones:[],tasks:[],alerts:[],decisions:[]};
 const st={done:"Hecho",doing:"En curso",todo:"Pendiente",block:"Bloqueado"};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function col(p){return p>=80?"#2dff9a":p>=65?"#22e6ff":p>=45?"#ffb020":"#ff4d6d"}
-function gauge(m){const c=2*Math.PI*38,o=c*(1-m.p/100),k=col(m.p);
-  return `<div class="g"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#121c33" stroke-width="9"/><circle cx="50" cy="50" r="38" fill="none" stroke="${k}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px ${k})"/><text x="50" y="57" text-anchor="middle" font-size="20">${m.p}%</text></svg><b>${m.n}</b><small>${m.d||""}</small></div>`}
+function gauge(m,i){const c=2*Math.PI*38,o=c*(1-m.p/100),k=col(m.p),nd=(m.done||[]).length,nt=(m.todo||[]).length;
+  return `<button class="g" data-i="${i}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#121c33" stroke-width="9"/><circle cx="50" cy="50" r="38" fill="none" stroke="${k}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px ${k})"/><text x="50" y="57" text-anchor="middle" font-size="21">${m.p}%</text></svg><span><b>${esc(m.n)}</b><small>${esc(m.why||m.d||"")}</small><em>${nd} hechas · ${nt} pendientes</em></span></button>`}
+function openMod(m){
+  const k=col(m.p);
+  document.getElementById("md").innerHTML=`<button class="x" id="cl">×</button><h3>${esc(m.n)}</h3><div class="bar"><i style="width:${m.p}%;background:${k};box-shadow:0 0 10px ${k}"></i></div><div class="mu">${m.p}% completado</div><div class="why"><b>¿Por qué existe?</b>${esc(m.why||"")}</div><div class="cols"><div class="ok"><h4>Hecho (${(m.done||[]).length})</h4><ul>${(m.done||[]).map(x=>`<li>${esc(x)}</li>`).join("")||"<li>—</li>"}</ul></div><div class="pe"><h4>Falta (${(m.todo||[]).length})</h4><ul>${(m.todo||[]).map(x=>`<li>${esc(x)}</li>`).join("")||"<li>Nada pendiente</li>"}</ul></div></div>`;
+  document.getElementById("ov").classList.add("on");
+  document.getElementById("cl").onclick=closeMod;
+}
+function closeMod(){document.getElementById("ov").classList.remove("on")}
+document.getElementById("ov").onclick=e=>{if(e.target.id==="ov")closeMod()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMod()});
 function render(S){
   document.getElementById("upd").textContent="Actualizado "+S.updated;
   const M=S.modules||[];
@@ -108,20 +139,21 @@ function render(S){
   document.getElementById("pct").textContent=pct+"%";
   document.getElementById("arc").style.strokeDashoffset=314*(1-pct/100);
   document.getElementById("cnt").textContent=M.length+" módulos · media de avance";
-  document.getElementById("gauges").innerHTML=M.map(gauge).join("");
+  const gz=document.getElementById("gauges");gz.innerHTML=M.map(gauge).join("");
+  gz.querySelectorAll(".g").forEach(b=>b.onclick=()=>openMod(M[+b.dataset.i]));
   const all=S.tasks;
   const bl=all.filter(t=>t.s==="block").length, rk=S.alerts.filter(a=>a.l==="r").length;
   const h=document.getElementById("health");
   if(bl||rk>2){h.textContent="RIESGO";h.style.color="var(--rd)"}else if(rk){h.textContent="ATENCIÓN";h.style.color="var(--am)"}else{h.textContent="EN RUTA";h.style.color="var(--gr)"}
   document.getElementById("healthTxt").textContent=rk+" riesgo(s) alto(s) y "+(S.alerts.length-rk)+" aviso(s).";
-  document.getElementById("ms").innerHTML=S.milestones.map(m=>`<div class="ms ${m.s}"><b>${m.t}</b><div class="mu">${m.d} · <span class="tag ${m.s}">${st[m.s]}</span></div></div>`).join("");
+  document.getElementById("ms").innerHTML=S.milestones.map(x=>`<div class="ms ${x.s}"><b>${esc(x.t)}</b><div class="mu">${esc(x.d)} · <span class="tag ${x.s}">${st[x.s]}</span></div></div>`).join("");
   const tabs=["Todas",...S.areas];let cur="Todas";const tb=document.getElementById("tabs");
   function paint(){tb.innerHTML=tabs.map(t=>`<button class="${t===cur?"on":""}" data-t="${t}">${t}</button>`).join("");
-    document.getElementById("tasks").innerHTML=all.filter(t=>cur==="Todas"||t.a===cur).map(t=>`<div class="task"><span class="tag ${t.s}">${st[t.s]}</span><div>${t.t}<small>${t.a} · ${t.n}</small></div></div>`).join("");
+    document.getElementById("tasks").innerHTML=all.filter(t=>cur==="Todas"||t.a===cur).map(t=>`<div class="task"><span class="tag ${t.s}">${st[t.s]}</span><div>${esc(t.t)}<small>${esc(t.a)} · ${esc(t.n)}</small></div></div>`).join("");
     tb.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.t;paint()})}
   paint();
-  document.getElementById("alerts").innerHTML=S.alerts.map(a=>`<div class="alert ${a.l==="r"?"r":""}"><b>${a.t}</b>${a.x}</div>`).join("");
-  document.getElementById("dec").innerHTML=S.decisions.map(x=>`<div class="task"><span class="tag done">OK</span><div>${x}</div></div>`).join("");
+  document.getElementById("alerts").innerHTML=S.alerts.map(a=>`<div class="alert ${a.l==="r"?"r":""}"><b>${esc(a.t)}</b>${esc(a.x)}</div>`).join("");
+  document.getElementById("dec").innerHTML=S.decisions.map(x=>`<div class="task"><span class="tag done">OK</span><div>${esc(x)}</div></div>`).join("");
   const L=new Date(S.launch);
   const tick=()=>{const ms=Math.max(0,L-new Date());d.textContent=Math.floor(ms/864e5);h2.textContent=Math.floor(ms/36e5)%24;m.textContent=Math.floor(ms/6e4)%60};
   tick();setInterval(tick,30000);
