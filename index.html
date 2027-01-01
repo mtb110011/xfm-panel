@@ -10,12 +10,14 @@
 body{background:radial-gradient(1200px 600px at 80% -10%,#14204a55,transparent),radial-gradient(900px 500px at -10% 110%,#2a114a44,transparent),var(--bg);color:var(--tx);font:14px/1.5 "Segoe UI",system-ui,sans-serif;min-height:100vh;padding:28px}
 body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.25;pointer-events:none;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%)}
 .wrap{position:relative;max-width:1280px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:16px}
 .brand{font-size:26px;font-weight:800;letter-spacing:.5px}
 .brand b{color:var(--cy);text-shadow:0 0 18px var(--cy)}
 .sub{color:var(--mu);font-size:12px;letter-spacing:2.5px;text-transform:uppercase}
 .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr);margin-right:8px;animation:p 2s infinite}
 @keyframes p{50%{opacity:.3}}
+.note{border:1px solid #ffb02066;background:#ffb02012;border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:13px}
+.note b{color:var(--am)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
 .card{background:linear-gradient(180deg,#0d1529f0,#080d1af0);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
 .card:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cy),transparent);opacity:.6}
@@ -82,12 +84,14 @@ footer{margin-top:22px;color:var(--mu);font-size:11px;text-align:center}
 <body>
 <div class="wrap">
 <header>
-  <div><div class="brand"><b>x.FM</b> · Panel técnico MVP</div><div class="sub">Estado del desarrollo · objetivo 15 enero 2027</div></div>
+  <div><div class="brand"><b>x.FM</b> · Panel técnico MVP</div><div class="sub">Estado declarado · objetivo 15 enero 2027</div></div>
   <div class="mu"><span class="pulse"></span><span id="upd">Cargando…</span></div>
 </header>
 
+<div class="note" id="note" style="display:none"></div>
+
 <div class="grid">
-  <div class="card c4"><h2>Avance global del producto</h2>
+  <div class="card c4"><h2>Avance declarado (sin validar)</h2>
     <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#121c33" stroke-width="10"/>
     <circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.4s;filter:drop-shadow(0 0 6px #22e6ff)"/>
     <defs><linearGradient id="g"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22e6ff"/></linearGradient></defs>
@@ -101,7 +105,7 @@ footer{margin-top:22px;color:var(--mu);font-size:11px;text-align:center}
     <div class="big" id="health" style="color:var(--am)">ATENCIÓN</div>
     <p class="mu" id="healthTxt" style="margin-top:10px"></p></div>
 
-  <div class="card c12"><h2>Módulos del sistema</h2><p class="hint">Haz clic en un módulo para ver por qué existe, qué está hecho y qué falta.</p><div class="gauges" id="gauges"></div></div>
+  <div class="card c12"><h2>Módulos del sistema</h2><p class="hint">Porcentajes declarados, sin validación del Expert Lab. Haz clic en un módulo para ver por qué existe, qué está hecho y qué falta.</p><div class="gauges" id="gauges"></div></div>
 
   <div class="card c5"><h2>Hitos</h2><div class="tl" id="ms"></div></div>
 
@@ -125,7 +129,7 @@ function gauge(m,i){const c=2*Math.PI*38,o=c*(1-m.p/100),k=col(m.p),nd=(m.done||
   return `<button class="g" data-i="${i}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#121c33" stroke-width="9"/><circle cx="50" cy="50" r="38" fill="none" stroke="${k}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${o}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 4px ${k})"/><text x="50" y="57" text-anchor="middle" font-size="21">${m.p}%</text></svg><span><b>${esc(m.n)}</b><small>${esc(m.why||m.d||"")}</small><em>${nd} hechas · ${nt} pendientes</em></span></button>`}
 function openMod(m){
   const k=col(m.p);
-  document.getElementById("md").innerHTML=`<button class="x" id="cl">×</button><h3>${esc(m.n)}</h3><div class="bar"><i style="width:${m.p}%;background:${k};box-shadow:0 0 10px ${k}"></i></div><div class="mu">${m.p}% completado</div><div class="why"><b>¿Por qué existe?</b>${esc(m.why||"")}</div><div class="cols"><div class="ok"><h4>Hecho (${(m.done||[]).length})</h4><ul>${(m.done||[]).map(x=>`<li>${esc(x)}</li>`).join("")||"<li>—</li>"}</ul></div><div class="pe"><h4>Falta (${(m.todo||[]).length})</h4><ul>${(m.todo||[]).map(x=>`<li>${esc(x)}</li>`).join("")||"<li>Nada pendiente</li>"}</ul></div></div>`;
+  document.getElementById("md").innerHTML=`<button class="x" id="cl">×</button><h3>${esc(m.n)}</h3><div class="bar"><i style="width:${m.p}%;background:${k};box-shadow:0 0 10px ${k}"></i></div><div class="mu">${m.p}% declarado</div><div class="why"><b>¿Por qué existe?</b>${esc(m.why||"")}</div><div class="cols"><div class="ok"><h4>Hecho (${(m.done||[]).length})</h4><ul>${(m.done||[]).map(x=>`<li>${esc(x)}</li>`).join("")||"<li>—</li>"}</ul></div><div class="pe"><h4>Falta (${(m.todo||[]).length})</h4><ul>${(m.todo||[]).map(x=>`<li>${esc(x)}</li>`).join("")||"<li>Nada pendiente</li>"}</ul></div></div>`;
   document.getElementById("ov").classList.add("on");
   document.getElementById("cl").onclick=closeMod;
 }
@@ -134,11 +138,12 @@ document.getElementById("ov").onclick=e=>{if(e.target.id==="ov")closeMod()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMod()});
 function render(S){
   document.getElementById("upd").textContent="Actualizado "+S.updated;
+  if(S.aviso){const n=document.getElementById("note");n.style.display="block";n.innerHTML="<b>Aviso:</b> "+esc(S.aviso)}
   const M=S.modules||[];
   const pct=M.length?Math.round(M.reduce((a,x)=>a+x.p,0)/M.length):0;
   document.getElementById("pct").textContent=pct+"%";
   document.getElementById("arc").style.strokeDashoffset=314*(1-pct/100);
-  document.getElementById("cnt").textContent=M.length+" módulos · media de avance";
+  document.getElementById("cnt").textContent=M.length+" módulos · media simple declarada";
   const gz=document.getElementById("gauges");gz.innerHTML=M.map(gauge).join("");
   gz.querySelectorAll(".g").forEach(b=>b.onclick=()=>openMod(M[+b.dataset.i]));
   const all=S.tasks;
